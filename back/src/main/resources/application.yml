@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: record
+  profiles:
+    active: local
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
