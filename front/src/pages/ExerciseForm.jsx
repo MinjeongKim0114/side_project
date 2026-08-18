@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { registerExercise } from "../api/exerciseApi";
 
-export default function ExerciseForm() {
+export default function ExerciseForm({ onRegistered }) {
   const [exerciseName, setExerciseName] = useState("");
   const [weight, setWeight] = useState("");
   const [reps, setReps] = useState("");
@@ -23,6 +23,7 @@ export default function ExerciseForm() {
       setWeight("");
       setReps("");
       setSets("");
+      onRegistered?.();
     } catch (err) {
       setMessage(err.message);
     }

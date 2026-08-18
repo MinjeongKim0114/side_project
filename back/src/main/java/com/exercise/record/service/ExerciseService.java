@@ -6,6 +6,8 @@ import com.exercise.record.dto.ExerciseResponse;
 import com.exercise.record.repository.ExerciseRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ExerciseService {
 
@@ -24,5 +26,11 @@ public class ExerciseService {
         );
         Exercise saved = exerciseRepository.save(exercise);
         return ExerciseResponse.from(saved);
+    }
+
+    public List<ExerciseResponse> getAll() {
+        return exerciseRepository.findAll().stream()
+                .map(ExerciseResponse::from)
+                .toList();
     }
 }
